@@ -193,3 +193,17 @@ textarea { resize: vertical; line-height: 1.7; }
     .evidence-head { flex-direction: column; }
     .evidence-head > div { flex: none; }
 }
+.forgot-password {
+    text-align: right;
+    margin: 8px 0 16px;
+}
+
+.forgot-password a {
+    color: #6d3df5;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.forgot-password a:hover {
+    text-decoration: underline;
+}
