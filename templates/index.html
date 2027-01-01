@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- ============================================================
+     1. PAGE SETTINGS, STYLESHEET AND SCRIPT
+     ============================================================ -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BriefReady | Project Requirement Analyzer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+</head>
+<body>
+
+    <!-- ============================================================
+         2. LOGIN AND SIGNUP SCREENS
+         ============================================================ -->
+    <div id="authSection" class="auth-wrapper">
+        <div class="auth-card">
+            <div class="brand">BriefReady</div>
+            <p class="muted">Turn unclear requests into clear project briefs.</p>
+
+            <div id="loginPanel">
+                <h2>Welcome back</h2>
+                <p class="muted">Log in to continue to your dashboard.</p>
+
+                <form id="loginForm">
+                    <label for="loginEmail">Email</label>
+                    <input id="loginEmail" type="email" required placeholder="Enter your email">
+
+                    <label for="loginPassword">Password</label>
+                    <input id="loginPassword" type="password" required placeholder="Enter your password">
+
+                    <button class="primary-btn full" type="submit">Log in</button>
+                </form>
+
+                <p class="auth-message" id="loginMessage"></p>
+                <p class="switch-text">Don't have an account?
+                    <a href="#" id="showSignup">Create account</a>
+                </p>
+            </div>
+
+            <div id="signupPanel" class="hidden">
+                <h2>Create account</h2>
+                <p class="muted">Start organizing your project requirements.</p>
+
+                <form id="signupForm">
+                    <label for="signupName">Full name</label>
+                    <input id="signupName" type="text" required maxlength="80" placeholder="Your name">
+
+                    <label for="signupEmail">Email</label>
+                    <input id="signupEmail" type="email" required maxlength="254" placeholder="Your email">
+
+                    <label for="signupPassword">Password</label>
+                    <input id="signupPassword" type="password" required minlength="8" placeholder="At least 8 characters">
+
+                    <button class="primary-btn full" type="submit">Create account</button>
+                </form>
+
+                <p class="auth-message" id="signupMessage"></p>
+                <p class="switch-text">Already have an account?
+                    <a href="#" id="showLogin">Log in</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ============================================================
+         3. MAIN WORKSPACE, SHOWN AFTER SIGNING IN
+         ============================================================ -->
+    <div id="appSection" class="hidden">
+        <!-- ============================================================
+             4. SIDEBAR: NEW PROJECT, HISTORY AND SIGN OUT
+             ============================================================ -->
+        <aside class="sidebar">
+            <div class="brand sidebar-brand">BriefReady</div>
+
+            <button id="newProjectButton" class="new-project-btn">+ New Project</button>
+
+            <div class="sidebar-heading">WORKSPACE</div>
+            <button class="nav-item active" id="dashboardNav">Dashboard</button>
+
+            <div class="sidebar-heading history-heading">PROJECT HISTORY</div>
+            <div id="projectHistory" class="project-history">
+                <p class="muted small">No saved projects yet.</p>
+            </div>
+
+            <div class="sidebar-bottom">
+                <div id="sidebarUser" class="sidebar-user"></div>
+                <button id="logoutButton" class="logout-btn">Sign out</button>
+            </div>
+        </aside>
+
+
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    <p class="muted small">WORKSPACE / DASHBOARD</p>
+                    <h2 id="welcomeMessage">Welcome</h2>
+                </div>
+                <div class="topbar-right">
+                    <span class="status-dot"></span>
+                    <span id="apiStatusText">Not signed in</span>
+                </div>
+            </header>
+
+
+            <!-- ============================================================
+                 5. DASHBOARD: BANNER, COUNTS AND REQUEST FORM
+                 ============================================================ -->
+            <section id="dashboardView">
+                <div class="hero">
+                    <div>
+                        <p class="eyebrow">SMART REQUIREMENT ANALYSIS</p>
+                        <h1>Turn unclear requests<br>into clear briefs.</h1>
+                        <p>Analyze client requests, discover missing details, identify risks, and prepare questions before development begins.</p>
+                    </div>
+                    <div class="hero-mark">BR</div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span class="stat-label">Saved projects</span>
+                        <strong id="totalProjects">0</strong>
+                        <span class="muted small">Your project history</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">AI analysis</span>
+                        <strong>Ready</strong>
+                        <span class="muted small">Requirement assistant</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Workspace</span>
+                        <strong>Active</strong>
+                        <span class="muted small">Personal dashboard</span>
+                    </div>
+                </div>
+
+
+                <section class="workspace-card">
+                    <div class="section-title">
+                        <div>
+                            <p class="eyebrow">NEW ANALYSIS</p>
+                            <h2>Enter client request</h2>
+                        </div>
+                        <span class="ai-label">AI-powered analysis</span>
+                    </div>
+
+                    <label for="projectTitle">Project title</label>
+                    <input id="projectTitle" type="text" maxlength="200" placeholder="Example: Online Shopping Website">
+
+                    <label for="clientRequest">Client request</label>
+                    <textarea id="clientRequest" rows="8" maxlength="10000" placeholder="Paste the client's project request here. Include the features, expected outcome, users, deadlines, and any other details they provided."></textarea>
+
+                    <div class="form-footer">
+                        <span class="muted small">Enter at least 20 characters for analysis.</span>
+                        <button id="analyzeButton" class="primary-btn">Analyze requirements</button>
+                    </div>
+                    <p id="analysisMessage" class="message"></p>
+                </section>
+            </section>
+
+
+            <!-- ============================================================
+                 6. REPORT: SCRIPT.JS INSERTS THE CARDS INTO ANALYSISRESULT
+                 ============================================================ -->
+            <section id="resultSection" class="hidden">
+                <div class="result-header">
+                    <div>
+                        <p class="eyebrow">ANALYSIS REPORT</p>
+                        <h1 id="resultTitle">Project analysis</h1>
+                        <p class="muted">Review the findings and edit your project brief.</p>
+                    </div>
+                    <button id="backToDashboard" class="secondary-btn">← New analysis</button>
+                </div>
+
+                <div id="analysisResult"></div>
+
+                <!-- ============================================================
+                     7. EDITABLE BRIEF WITH SAVE, COPY AND DOWNLOAD
+                     ============================================================ -->
+                <section class="workspace-card brief-card">
+                    <div class="section-title">
+                        <div>
+                            <p class="eyebrow">YOUR PROJECT DOCUMENT</p>
+                            <h2>Editable project brief</h2>
+                        </div>
+                    </div>
+                    <textarea id="briefEditor" rows="12" placeholder="Your project brief will appear here. You can edit it."></textarea>
+
+                    <div class="action-row">
+                        <button id="saveProjectButton" class="primary-btn">Save project</button>
+                        <button id="updateProjectButton" class="secondary-btn hidden">Update project</button>
+                        <button id="copyBriefButton" class="secondary-btn">Copy brief</button>
+                        <button id="downloadBriefButton" class="secondary-btn">Download brief</button>
+                    </div>
+                    <p id="saveMessage" class="message"></p>
+                </section>
+            </section>
+
+            <footer class="footer">BriefReady · Clear requirements. Better projects.</footer>
+        </main>
+    </div>
+
+</body>
+</html>
