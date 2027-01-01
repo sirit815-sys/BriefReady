@@ -384,6 +384,5 @@ if __name__ == "__main__":
     # ============================================================
     # 13. SET FLASK_DEBUG=1 IN .ENV ONLY WHILE DEVELOPING ON YOUR OWN COMPUTER
     # ============================================================
-    app.run(debug=os.getenv("FLASK_DEBUG") == "1")
     if __name__ == "__main__":
-    app.run(debug=True)
+        app.run(debug=True)
