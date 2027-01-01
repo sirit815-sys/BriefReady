@@ -252,15 +252,29 @@ Use these labels in normal case: Project Overview, Confirmed Scope, Unclear Area
 Missing Decisions, Timeline (or "Not specified"), Project Risks, Next Steps.
 
 EVIDENCE DETAILS:
-One record for every confirmed, unclear and missing requirement:
-Requirement: [name]
+EVIDENCE DETAILS:
+Create a separate evidence record for EVERY requirement listed under:
+1. CONFIRMED REQUIREMENTS
+2. UNCLEAR REQUIREMENTS
+3. MISSING REQUIREMENTS
+
+Do not include only confirmed requirements.
+Do not skip unclear or missing requirements.
+
+For each record, use exactly this format:
+
+Requirement: [requirement name]
 Status: [Confirmed/Unclear/Missing]
-Evidence: "[exact client quotation]" or No direct evidence provided.
-Explanation: [why it has this status]
-Missing items must use "No direct evidence provided."
+Evidence: "[exact quotation from client request]" or No direct evidence provided.
+Explanation: [why the requirement has this status]
 
-Return only the analysis.
-
+Rules:
+- Confirmed: Include an exact quotation proving the requirement.
+- Unclear: Include the exact quotation containing the ambiguity.
+- Missing: Write "No direct evidence provided."
+- Never invent quotations.
+- Every requirement must have its own record.
+- The Status must match the corresponding section above.
 CLIENT REQUEST:
 """
 
@@ -377,12 +391,5 @@ def delete_project(project_id):
     return jsonify({"message": "Project deleted successfully."})
 
 
-# ============================================================
-# 12. START THE DEVELOPMENT SERVER
-# ============================================================
 if __name__ == "__main__":
-    # ============================================================
-    # 13. SET FLASK_DEBUG=1 IN .ENV ONLY WHILE DEVELOPING ON YOUR OWN COMPUTER
-    # ============================================================
-    if __name__ == "__main__":
-        app.run(debug=True)
+    app.run(debug=os.getenv("FLASK_DEBUG") == "1")
